@@ -316,10 +316,7 @@ def echo(
             out = str(message)
 
     if nl:
-        if isinstance(out, str):
-            out += "\n"
-        else:
-            out += b"\n"
+        out += "\n" if isinstance(out, str) else b"\n"
 
     if not out:
         file.flush()
