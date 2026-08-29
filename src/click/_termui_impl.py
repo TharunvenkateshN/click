@@ -181,13 +181,7 @@ class ProgressBar(t.Generic[V]):
             hours = t % 24
             t //= 24
             if t > 0:
-                return "{d}{day_label} {h:02}:{m:02}:{s:02}".format(
-                    d=t,
-                    day_label=_("d"),
-                    h=hours,
-                    m=minutes,
-                    s=seconds,
-                )
+                return f"{t}{_('d')} {hours:02}:{minutes:02}:{seconds:02}"
             else:
                 return f"{hours:02}:{minutes:02}:{seconds:02}"
         return ""
