@@ -158,7 +158,9 @@ def commit(repo, files, message):
 @click.argument("src", nargs=-1, type=click.Path())
 @click.argument("dst", type=click.Path())
 @pass_repo
-def copy(repo, src, dst, force):
+from typing import Any, Iterable
+
+def copy(repo: Any, src: Iterable[Any], dst: Any, force: bool) -> None:
     """Copies one or multiple files to a new location.  This copies all
     files from SRC to DST.
     """
