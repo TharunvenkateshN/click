@@ -174,20 +174,14 @@ class ProgressBar(t.Generic[V]):
     def format_eta(self) -> str:
         if self.eta_known:
             t = int(self.eta)
-            seconds = t % 60
-            t //= 60
-            minutes = t % 60
-            t //= 60
-            hours = t % 24
-            t //= 24
+
+            t, seconds = divmod(t, 60)
+            t, minutes = divmod(t, 60)
+            t, hours = divmod(t, 24)
+            # The remaining 't' is the number of days
+
             if t > 0:
-                return "{d}{day_label} {h:02}:{m:02}:{s:02}".format(
-                    d=t,
-                    day_label=_("d"),
-                    h=hours,
-                    m=minutes,
-                    s=seconds,
-                )
+                return f"{t}{_('d')} {hours:02}:{minutes:02}:{seconds:02}"
             else:
                 return f"{hours:02}:{minutes:02}:{seconds:02}"
         return ""
