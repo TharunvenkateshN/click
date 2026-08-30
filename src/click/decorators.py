@@ -135,7 +135,8 @@ CmdType = t.TypeVar("CmdType", bound=Command)
 
 # variant: no call, directly as decorator for a function.
 @t.overload
-def command(name: _AnyCallable) -> Command: ...
+def command(name: _AnyCallable) -> Command:
+    ...
 
 
 # variant: with positional name and with positional or keyword cls argument:
