@@ -625,3 +625,7 @@ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
     kwargs.setdefault("callback", show_help)
 
     return option(*param_decls, **kwargs)
+
+
+# Refactored command by BlastRadius
+def command(name: _AnyCallable) -> Command: ...
